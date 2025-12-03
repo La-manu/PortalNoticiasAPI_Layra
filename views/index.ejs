@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <!-- Parte superior do header (logo + menu + pesquisa) -->
+      <div class="cima">
+        <!-- LOGO + ÍCONE DO MENU LATERAL -->
+        <div class="logo">
+          <button
+            id="btnMenu"
+            aria-label="Abrir menu"
+            style="background: none; border: none; padding: 0"
+          >
+            <!-- Use sua imagem em img/menu.png se quiser; aqui tem fallback com texto -->
+            <img
+              class="menu"
+              src="/img/menu.png"
+              alt="menu"
+              onerror="this.style.display='none';this.insertAdjacentText('afterend','☰ Menu')"
+            />
+          </button>
+        </div>
+        <img src="/img/logo.png" alt="" class="log" />
+
+        <!-- ÁREA DA PESQUISA -->
+        <div class="card">
+          <form action="/" method="GET" class="barra-pesquisa">
+            <input
+              type="text"
+              name="q"
+              placeholder="Buscar notícias..."
+              required
+            />
+            <button type="submit">Pesquisar</button>
+          </form>
+
+          <!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+
+          <!-- FIM DO LOOP -->
+        </div>
+      </div>
+
+      <!-- MENU PRINCIPAL DE NAVEGAÇÃO -->
+      <div class="opcoes">
+        <a href="noticia.html">Notícias</a>
+        <a href="#Ultimas">Ultímas</a>
+        <a href="entretenimento.html">Entretenimento</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </header>
+    <section class="noticias">
+      <% noticias.forEach(function(item) { %>
+      <article class="card-noticia">
+        <!-- Lógica da Imagem: Se não tiver foto na API, usa uma padrão -->
+        <img
+          src="<%= item.urlToImage || '/img/padrao.jpg' %>"
+          alt="Imagem da notícia"
+          onerror="this.src='/img/padrao.jpg'"
+        />
+        <div class="conteudo">
+          <h3><%= item.title %></h3>
+          <!-- Descrição (limita caso venha vazio) -->
+          <p><%= item.description || 'Sem descrição disponível.' %></p>
+          <!-- Link para a notícia original -->
+          <a href="<%= item.url %>" target="_blank" class="botao"
+            >Ler Completa</a
+          >
+        </div>
+      </article>
+      <% }); %>
+    </section>
+  </body>
+</html>
